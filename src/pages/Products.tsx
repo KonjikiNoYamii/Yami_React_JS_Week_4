@@ -9,21 +9,62 @@ export default function Products() {
 
   const allProducts = [...apiProducts, ...publicProducts];
 
-  if (loading) return <p className="p-10 text-center">⏳ Sedang memuat produk...</p>;
+  if (loading)
+    return (
+      <p className="p-10 text-center text-gray-600 dark:text-gray-300 animate-pulse">
+        ⏳ Sedang memuat produk...
+      </p>
+    );
+
   if (error)
     return (
-      <div className="p-10 text-center text-red-600">
-        Terjadi kesalahan: {error}
-        <button onClick={refetch} className="ml-2 px-3 py-1 bg-blue-500 text-white rounded">Coba Lagi</button>
+      <div
+        className="p-10 text-center bg-red-50 dark:bg-gray-800 
+        text-red-700 dark:text-red-400 border border-red-200 dark:border-red-500 
+        rounded-lg max-w-md mx-auto shadow-sm dark:shadow-lg transition-all"
+      >
+        <p className="mb-3 font-medium">Terjadi kesalahan: {error}</p>
+        <button
+          onClick={refetch}
+          className="px-4 py-2 bg-blue-600 dark:bg-blue-500 
+          text-white rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 transition-all"
+        >
+           Coba Lagi
+        </button>
       </div>
     );
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-6">🛍️ Daftar Produk</h1>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <div
+      className="min-h-screen bg-gradient-to-b from-white to-gray-100 
+      dark:from-gray-900 dark:to-gray-950 
+      p-8 transition-all duration-300"
+    >
+      {/* Header */}
+      <div className="text-center mb-8">
+        <h1
+          className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2"
+        >
+           Daftar Produk
+        </h1>
+        <p className="text-gray-600 dark:text-gray-400">
+          Temukan berbagai produk menarik pilihan terbaik untukmu~ 
+        </p>
+      </div>
+
+      {/* Grid Produk */}
+      <div
+        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"
+      >
         {allProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <div
+            key={product.id}
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 
+            rounded-2xl shadow-sm hover:shadow-md dark:hover:shadow-lg 
+            transition-all duration-300 hover:-translate-y-1"
+          >
+            <ProductCard product={product} />
+          </div>
         ))}
       </div>
     </div>
