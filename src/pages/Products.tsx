@@ -3,6 +3,7 @@ import { useProducts } from "@/hooks/useProducts";
 import { usePublicProducts } from "@/contexts/PublicProductContext";
 import ProductCard from "@/components/ProductCard";
 import SearchBar from "@/components/SearchBar";
+import RotatingText from "@/components/RotatingText";
 
 export default function Products() {
   const { products: apiProducts, loading, error, refetch } = useProducts();
@@ -51,9 +52,7 @@ export default function Products() {
         <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">
           Daftar Produk
         </h1>
-        <p className="text-gray-600 dark:text-gray-400">
-          Temukan berbagai produk menarik pilihan terbaik untukmu~ 
-        </p>
+        <RotatingText /> {/* <-- teks berganti otomatis di sini */}
       </div>
 
       {/* 🔍 Komponen Search */}
@@ -61,9 +60,7 @@ export default function Products() {
 
       {/* Grid Produk */}
       {filteredProducts.length > 0 ? (
-        <div
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
           {filteredProducts.map((product) => (
             <div
               key={product.id}

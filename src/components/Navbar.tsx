@@ -29,7 +29,11 @@ export default function Navbar() {
             to={link.to}
             className={`relative text-gray-700 dark:text-gray-200 font-medium transition-all duration-300 hover:text-blue-500
               after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[2px] after:bg-blue-500 after:rounded-full after:transition-all after:duration-300 hover:after:w-full
-              ${location.pathname === link.to ? "text-blue-600 dark:text-blue-400 after:w-full" : ""}
+              ${
+                location.pathname === link.to
+                  ? "text-blue-600 dark:text-blue-400 after:w-full"
+                  : ""
+              }
             `}
           >
             {link.label}
@@ -59,14 +63,6 @@ export default function Navbar() {
 
       {/* === Bagian Kanan (Tema + Auth Button) === */}
       <div className="flex items-center gap-3">
-        <Button
-          variant="outline"
-          onClick={toggleTheme}
-          className="border-gray-300 text-gray-700 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-200 transition-all duration-300 text-xl"
-        >
-          {theme === "light" ? "⏾" : "☼"}
-        </Button>
-
         {!isAuthenticated ? (
           <Button
             variant="outline"
@@ -89,6 +85,13 @@ export default function Navbar() {
             </Button>
           </>
         )}
+        <Button
+          variant="outline"
+          onClick={toggleTheme}
+          className="border-gray-300 text-gray-700 bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-200 transition-all duration-300 text-2xl"
+        >
+          {theme === "light" ? "⏾" : "☼"}
+        </Button>
       </div>
     </nav>
   );

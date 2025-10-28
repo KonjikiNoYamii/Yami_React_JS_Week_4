@@ -10,7 +10,7 @@ export default function Home() {
     >
       {/* Judul */}
       <h1 className="text-4xl font-bold mb-4 text-gray-800 dark:text-gray-100">
-        🏠 Selamat Datang di Yami-Store!
+        Selamat Datang di Yami-Store!
       </h1>
 
       {/* Deskripsi */}

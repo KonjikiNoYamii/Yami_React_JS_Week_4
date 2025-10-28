@@ -37,7 +37,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           font-medium hover:text-blue-700 dark:hover:text-blue-300 
           hover:underline transition-colors"
       >
-        Lihat Detail →
+        Lihat Detail
       </Link>
     </div>
   );
