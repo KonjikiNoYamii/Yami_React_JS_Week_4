@@ -74,7 +74,7 @@ export default function Products() {
         </div>
       ) : (
         <p className="text-center text-gray-500 dark:text-gray-400 mt-10">
-          😿 Produk tidak ditemukan...
+          Produk tidak ditemukan...
         </p>
       )}
     </div>
